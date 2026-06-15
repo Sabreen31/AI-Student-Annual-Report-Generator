@@ -1,0 +1,77 @@
+import pandas as pd
+from sklearn.ensemble import RandomForestClassifier
+
+# Load dataset
+df = pd.read_csv("student_data.csv")
+
+X = df[
+    [
+        "Attendance",
+        "Tamil",
+        "English",
+        "Maths",
+        "Science",
+        "Social"
+    ]
+]
+
+y = df["Grade"]
+
+model = RandomForestClassifier(random_state=42)
+model.fit(X, y)
+
+# Student data
+student = {
+    "Name": "Rahul",
+    "Attendance": 95,
+    "Tamil": 80,
+    "English": 85,
+    "Maths": 90,
+    "Science": 88,
+    "Social": 82
+}
+
+# Prediction
+student_df = pd.DataFrame([{
+    "Attendance": student["Attendance"],
+    "Tamil": student["Tamil"],
+    "English": student["English"],
+    "Maths": student["Maths"],
+    "Science": student["Science"],
+    "Social": student["Social"]
+}])
+
+grade = model.predict(student_df)[0]
+
+# Average
+average = (
+    student["Tamil"] +
+    student["English"] +
+    student["Maths"] +
+    student["Science"] +
+    student["Social"]
+) / 5
+
+# Strongest subject
+subjects = {
+    "Tamil": student["Tamil"],
+    "English": student["English"],
+    "Maths": student["Maths"],
+    "Science": student["Science"],
+    "Social": student["Social"]
+}
+
+strength = max(subjects, key=subjects.get)
+weakness = min(subjects, key=subjects.get)
+
+print("\n===== ANNUAL STUDENT REPORT =====")
+print("Name:", student["Name"])
+print("Attendance:", student["Attendance"], "%")
+print("Average Score:", round(average, 2))
+print("Predicted Grade:", grade)
+print("Strongest Subject:", strength)
+print("Needs Improvement:", weakness)
+
+print("\nRecommendation:")
+print("Focus on improving", weakness,
+      "while maintaining performance in", strength)
